@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO
+     ============================================================ -->
+<title>Eugene Slyzhuk｜AIキャラクター＆ビジュアルディレクター</title>
+<meta name="description" content="東京在住のビジュアルクリエイター。AIモデル「白亜（ハクア）」を継続して育て、ファッション・ビューティーのEC向けビジュアルを制作しています。">
+
+<!-- ============================================================
+     OGP（シェア用）
+     ※ hosting後、og:image と og:url を実際のフルURLに書き換える
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Eugene Slyzhuk｜AIキャラクター＆ビジュアルディレクター">
+<meta property="og:description" content="AIモデル「白亜」によるEC・ブランドビジュアル制作。東京。">
+<meta property="og:image" content="piece3_ec_hero.jpg">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ============================================================
+     FONTS: Shippori Mincho（見出し）/ Noto Sans JP（本文）/
+            IBM Plex Mono（メタデータ）
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --paper:   #FAFAF8;  /* 背景：温かみのある紙白 */
+  --ink:     #1A1A1A;  /* 本文：墨色 */
+  --line:    #E8E4DE;  /* 罫線 */
+  --sub:     #6E6A64;  /* 補足テキスト */
+  --shu:     #9E2B25;  /* 朱：アクセント（微量のみ） */
+
+  --serif: "Shippori Mincho", serif;
+  --sans:  "Noto Sans JP", sans-serif;
+  --mono:  "IBM Plex Mono", monospace;
+
+  --pad: 20px;
+  --max: 1200px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.9;
+  letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+
+img, video{ display:block; max-width:100%; }
+
+a{ color:var(--ink); text-decoration:none; }
+a:focus-visible{ outline:2px solid var(--shu); outline-offset:3px; }
+
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--pad); }
+
+/* ============================================================
+   SCROLL REVEAL（控えめ・一度だけ）
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.reveal.visible{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .work-figure img{ transition:none !important; }
+}
+
+/* ============================================================
+   NAV（heroを過ぎたら表示）
+   ============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(250,250,248,.88);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transform:translateY(-100%);
+  transition:transform .35s ease;
+}
+.nav.on{ transform:none; }
+
+.nav-inner{
+  max-width:var(--max); margin:0 auto; padding:12px var(--pad);
+  display:flex; align-items:center; gap:20px;
+}
+
+/* 朱印風ロゴ */
+.seal{
+  width:30px; height:30px; flex:none;
+  background:var(--shu); color:#FAFAF8;
+  font-family:var(--serif); font-size:15px; font-weight:600;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:4px;
+}
+.nav-name{
+  font-family:var(--serif); font-size:14px; letter-spacing:.06em;
+  white-space:nowrap;
+}
+.nav-links{
+  margin-left:auto; display:flex; gap:18px;
+  font-size:12.5px; color:var(--sub);
+  overflow-x:auto;
+}
+.nav-links a{ color:var(--sub); white-space:nowrap; }
+.nav-links a:hover{ color:var(--ink); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative; height:100svh; min-height:540px;
+  overflow:hidden; background:#111;
+}
+.hero video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover;
+}
+.hero-scrim{
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 45%);
+}
+.hero-text{
+  position:absolute; left:var(--pad); right:var(--pad); bottom:44px;
+  color:#FAFAF8;
+}
+.hero-text h1{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(26px, 6vw, 52px);
+  line-height:1.35; letter-spacing:.04em;
+}
+.hero-role{
+  margin-top:10px;
+  font-size:clamp(13px, 2.4vw, 16px);
+  letter-spacing:.08em;
+}
+.hero-line{
+  margin-top:14px; font-size:13px; color:rgba(250,250,248,.85);
+  max-width:34em;
+}
+/* 縦書きの一筆（右側・唯一の飾り） */
+.hero-tate{
+  position:absolute; top:40px; right:calc(var(--pad) + 2px);
+  writing-mode:vertical-rl;
+  font-family:var(--serif); font-size:13px; letter-spacing:.35em;
+  color:rgba(250,250,248,.85);
+}
+
+/* ============================================================
+   SECTIONS 共通
+   ============================================================ */
+section{ padding:72px 0; }
+.sec-head{
+  display:flex; align-items:baseline; gap:14px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:14px; margin-bottom:40px;
+}
+.sec-head h2{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(22px, 4vw, 30px); letter-spacing:.06em;
+}
+.sec-head .en{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  color:var(--sub); text-transform:uppercase;
+}
+
+/* ============================================================
+   WORKS
+   ============================================================ */
+.work{ margin-bottom:88px; }
+.work:last-child{ margin-bottom:0; }
+
+.work-title{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(19px, 3vw, 24px); letter-spacing:.04em;
+}
+.work-tag{
+  font-family:var(--mono); font-size:11px; color:var(--shu);
+  letter-spacing:.12em; margin-bottom:6px;
+}
+.work-desc{ margin-top:14px; max-width:42em; }
+
+.work-figure{ margin-top:24px; overflow:hidden; background:#F1EFEA; }
+.work-figure img{
+  width:100%; transition:transform .5s ease;
+}
+.work-figure:hover img{ transform:scale(1.02); }
+
+.work-media-pair{
+  margin-top:16px;
+  display:grid; gap:16px;
+}
+.work-media-pair figure{ overflow:hidden; background:#F1EFEA; }
+.work-media-pair figcaption{
+  font-family:var(--mono); font-size:11px; color:var(--sub);
+  padding-top:8px; letter-spacing:.06em;
+}
+
+video.inline-video{ width:100%; background:#111; }
+
+/* メタデータ表（面接で聞かれる項目） */
+.meta{
+  margin-top:26px;
+  border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:12.5px; line-height:1.8;
+}
+.meta-row{
+  display:grid; grid-template-columns:110px 1fr;
+  gap:12px; padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.meta-row dt{ color:var(--sub); letter-spacing:.05em; }
+.meta-row dd{ font-family:var(--sans); font-size:13.5px; }
+
+/* 背景→課題→解決→成果 ストリップ */
+.flow{
+  margin-top:26px;
+  display:grid; gap:1px; background:var(--line);
+  border:1px solid var(--line);
+}
+.flow div{ background:var(--paper); padding:16px; }
+.flow h4{
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  color:var(--shu); letter-spacing:.14em; margin-bottom:8px;
+}
+.flow p{ font-size:13px; }
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.process-grid{ display:grid; gap:24px; }
+.process-note{
+  font-family:var(--mono); font-size:12px; color:var(--sub);
+  margin-top:14px;
+}
+.btn{
+  display:inline-block; margin-top:20px;
+  border:1px solid var(--ink); padding:12px 26px;
+  font-size:13.5px; letter-spacing:.08em;
+  transition:background .25s ease, color .25s ease;
+}
+.btn:hover{ background:var(--ink); color:var(--paper); }
+
+/* ============================================================
+   ABOUT + SKILLS
+   ============================================================ */
+.about-grid{ display:grid; gap:36px; }
+.portrait{ max-width:280px; background:#F1EFEA; }
+.about-name{
+  font-family:var(--serif); font-size:20px; font-weight:600;
+  margin-bottom:12px; letter-spacing:.04em;
+}
+.about-en{
+  margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+  font-size:13px; color:var(--sub); line-height:1.7;
+}
+
+.skills{ margin-top:8px; }
+.skill-row{
+  display:grid; grid-template-columns:1fr auto;
+  align-items:center; gap:14px;
+  padding:9px 0; border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:12.5px;
+}
+.skill-row span:last-child{ letter-spacing:3px; color:var(--ink); }
+.skill-row .off{ color:var(--line); }
+
+/* ============================================================
+   VISION / STYLE
+   ============================================================ */
+.vision-grid{ display:grid; gap:32px; }
+.vision-block h3{
+  font-family:var(--serif); font-size:17px; font-weight:600;
+  margin-bottom:10px; letter-spacing:.05em;
+}
+.style-list{ list-style:none; }
+.style-list li{
+  padding:12px 0; border-bottom:1px solid var(--line);
+}
+.style-list b{ display:block; font-size:14px; margin-bottom:2px; }
+.style-list span{ font-size:13px; color:var(--sub); }
+
+/* ============================================================
+   FOOTER / CONTACT
+   ============================================================ */
+footer{
+  border-top:1px solid var(--line);
+  padding:56px 0 40px;
+}
+.contact-mail{
+  font-family:var(--serif); font-size:clamp(18px, 3.6vw, 26px);
+  letter-spacing:.03em;
+}
+.contact-mail:hover{ color:var(--shu); }
+.contact-links{
+  margin-top:18px; display:flex; gap:22px;
+  font-family:var(--mono); font-size:12.5px; color:var(--sub);
+}
+.contact-links a{ color:var(--sub); }
+.contact-links a:hover{ color:var(--ink); }
+.copyright{
+  margin-top:36px; font-family:var(--mono);
+  font-size:11px; color:var(--sub); letter-spacing:.08em;
+}
+
+/* ============================================================
+   BREAKPOINTS: 768 / 1024 / 1440
+   ============================================================ */
+@media (min-width:768px){
+  :root{ --pad:36px; }
+  body{ font-size:16px; }
+  .work-media-pair{ grid-template-columns:1fr 1fr; }
+  .flow{ grid-template-columns:repeat(2, 1fr); }
+  .about-grid{ grid-template-columns:280px 1fr; }
+  .vision-grid{ grid-template-columns:1fr 1fr; }
+  .meta-row{ grid-template-columns:140px 1fr; }
+  .process-grid{ grid-template-columns:320px 1fr; align-items:start; }
+}
+
+@media (min-width:1024px){
+  section{ padding:96px 0; }
+  .flow{ grid-template-columns:repeat(4, 1fr); }
+  .hero-text{ bottom:60px; }
+}
+
+@media (min-width:1440px){
+  :root{ --max:1280px; }
+  body{ font-size:16.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV（スクロール後に表示）
+     ============================================================ -->
+<nav class="nav" id="nav" aria-label="メインナビゲーション">
+  <div class="nav-inner">
+    <div class="seal" aria-hidden="true">白</div>
+    <div class="nav-name">Eugene Slyzhuk</div>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#process">プロセス</a>
+      <a href="#about">自己紹介</a>
+      <a href="#contact">連絡</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ▶ ASSET: piece5_hero_reel.mp4（60秒コンピレーション・ループ再生）
+     ▶ ASSET: piece3_ec_hero.jpg を poster に使用（動画読み込み前の表示）
+     ※ 動画は H.264 / 1080p / 8MB以下 推奨（モバイル読み込み対策）
+     ============================================================ -->
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline preload="metadata" poster="piece3_ec_hero.jpg" aria-label="ヒーローリール：白亜のビジュアルコンピレーション">
+    <source src="piece5_hero_reel.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <p class="hero-tate">白亜 ― 二〇二六・東京</p>
+
+  <div class="hero-text">
+    <h1>Eugene Slyzhuk</h1>
+    <p class="hero-role">AIキャラクター＆ビジュアルディレクター</p>
+    <p class="hero-line">一人のAIモデル「白亜（ハクア）」を育てながら、ファッションとビューティーのビジュアルを制作しています。</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     作品 / WORKS
+     ============================================================ -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>作品</h2><span class="en">Works</span>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         PIECE 3（メイン）: shiro EC カタログ
+         ▶ ASSET: piece3_ec_hero.jpg（メインビジュアル・横長推奨）
+         ▶ ASSET: piece3_grid.jpg（16カットのサマリーグリッド）
+         ▶ ASSET: piece3_video.mp4（ささげ動画 10秒）+ piece3_thumb用にposter流用可
+         ───────────────────────────────────────── -->
+    <article class="work reveal">
+      <p class="work-tag">01 — EC CATALOG</p>
+      <h3 class="work-title">shiro（白）― ECカタログ制作</h3>
+      <p class="work-desc">
+        架空のアパレルブランド「shiro」を立ち上げ、AIモデル白亜で商品ページ用の写真と動画を制作しました。
+        コーデは2つ（クリームのニットと黒のジャケット）。各コーデ8カット（正面・後ろ・横・斜め＋ディテール4点）、
+        ライフスタイル写真4点、ささげ動画10秒、ZOZOTOWN風の商品ページモックアップ2点です。
+      </p>
+
+      <figure class="work-figure">
+        <img src="piece3_ec_hero.jpg" alt="shiro ECカタログ：白亜のメインビジュアル" loading="lazy">
+      </figure>
+
+      <div class="work-media-pair">
+        <figure>
+          <img src="piece3_grid.jpg" alt="shiro 全16カットのサマリーグリッド" loading="lazy">
+          <figcaption>16 CUTS — SASAGE GRID</figcaption>
+        </figure>
+        <figure>
+          <!-- ささげ動画：クリック再生（自動再生しない） -->
+          <video class="inline-video" controls preload="none" poster="piece3_ec_hero.jpg" aria-label="ささげ動画 10秒">
+            <source src="piece3_video.mp4" type="video/mp4">
+          </video>
+          <figcaption>SASAGE VIDEO — 10 SEC</figcaption>
+        </figure>
+      </div>
+
+      <div class="flow">
+        <div>
+          <h4>背景</h4>
+          <p>アパレルECでは、商品撮影に時間とコストがかかります。AIモデルによる代替が広がっています。</p>
+        </div>
+        <div>
+          <h4>課題</h4>
+          <p>「実際に使える」商品ページを作れるか。全カットで同じ人物・同じ服を保てるか。</p>
+        </div>
+        <div>
+          <h4>解決プロセス</h4>
+          <p>Soul IDでキャラクターを固定し、各コーデ8カットを生成。ボツ画像を比較して選び、ZOZOTOWN風ページに配置しました。</p>
+        </div>
+        <div>
+          <h4>成果</h4>
+          <p>商品ページモックアップ2点を完成。制作の詳細はケーススタディPDFにまとめています。</p>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div class="meta-row"><dt>使用ツール</dt><dd>Nano Banana Pro（キャラクター・衣装）／ GPT Image 2（商品ページ）／ Kling 3.0（ささげ動画）／ Higgsfield Soul ID ／ HTML+CSS・Playwright（グリッド）／ CapCut Pro</dd></div>
+        <div class="meta-row"><dt>制作期間</dt><dd>約1〜2日（実制作時間 8〜13時間）</dd></div>
+        <div class="meta-row"><dt>担当範囲</dt><dd>企画・生成・選定・ページ設計まで、すべて一人で担当</dd></div>
+        <div class="meta-row"><dt>作品コンセプト</dt><dd>AIモデルによるEC撮影の代替。白背景の統一カットで、実際の商品ページを想定。</dd></div>
+        <div class="meta-row"><dt>工夫ポイント</dt><dd>全カットで顔・体型を保つこと。ニットの編み目や縫い目の再現。ZOZOTOWNの撮影ルールに合わせた構図（視線はやや下向き）。</dd></div>
+      </dl>
+    </article>
+
+    <!-- ─────────────────────────────────────────────
+         PIECE 1: Living Portrait Series
+         ▶ ASSET: piece1_hero.mp4（30秒リール）
+         ▶ ASSET: piece1_thumb.jpg（poster）
+         ───────────────────────────────────────── -->
+    <article class="work reveal">
+      <p class="work-tag">02 — LIVING PORTRAIT</p>
+      <h3 class="work-title">Living Portrait Series（30秒リール）</h3>
+      <p class="work-desc">
+        白亜のポートレート5点に、静かな動きを加えたシリーズです。
+        エディトリアルの雰囲気を大切にして、動きは最小限にしました。
+      </p>
+
+      <figure class="work-figure">
+        <video class="inline-video" controls preload="none" poster="piece1_thumb.jpg" aria-label="Living Portrait Series 30秒リール">
+          <source src="piece1_hero.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <dl class="meta">
+        <div class="meta-row"><dt>使用ツール</dt><dd>Nano Banana Pro ／ Kling 3.0 ／ Higgsfield Soul ID ／ CapCut Pro</dd></div>
+        <div class="meta-row"><dt>制作期間</dt><dd>約2〜3日</dd></div>
+        <div class="meta-row"><dt>担当範囲</dt><dd>企画から編集まで、すべて一人で担当</dd></div>
+        <div class="meta-row"><dt>作品コンセプト</dt><dd>「止まっている写真」と「動く映像」の間の表現。</dd></div>
+        <div class="meta-row"><dt>工夫ポイント</dt><dd>目線と髪の動きだけで感情を伝えること。動かしすぎないこと。</dd></div>
+      </dl>
+    </article>
+
+    <!-- ─────────────────────────────────────────────
+         PIECE 2: Brand Ambassador
+         ▶ ASSET: piece2_ambassador.mp4（15秒スペック広告）
+         ▶ ASSET: piece2_thumb.jpg（poster）
+         ───────────────────────────────────────── -->
+    <article class="work reveal">
+      <p class="work-tag">03 — BRAND AMBASSADOR</p>
+      <h3 class="work-title">Brand Ambassador（15秒スペック広告）</h3>
+      <p class="work-desc">
+        ビューティーブランドを想定したスペック広告です。静かなピアノに合わせた、
+        白亜のビューティーカット。SNS広告のフォーマットを意識しました。
+      </p>
+
+      <figure class="work-figure">
+        <video class="inline-video" controls preload="none" poster="piece2_thumb.jpg" aria-label="Brand Ambassador 15秒スペック広告">
+          <source src="piece2_ambassador.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <dl class="meta">
+        <div class="meta-row"><dt>使用ツール</dt><dd>Nano Banana Pro ／ Kling 3.0 ／ Higgsfield Soul ID ／ CapCut Pro</dd></div>
+        <div class="meta-row"><dt>制作期間</dt><dd>約5日</dd></div>
+        <div class="meta-row"><dt>担当範囲</dt><dd>企画から編集まで、すべて一人で担当</dd></div>
+        <div class="meta-row"><dt>作品コンセプト</dt><dd>D2CビューティーのSNS広告を想定した15秒。</dd></div>
+        <div class="meta-row"><dt>工夫ポイント</dt><dd>15秒の中で感情の流れを作ること。音楽とカットのタイミング。</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     制作プロセス / PROCESS
+     ▶ ASSET: piece4_cover.jpg（ケーススタディ表紙）
+     ▶ ASSET: piece4_case_study.pdf（10ページPDF）
+     ============================================================ -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>制作プロセス</h2><span class="en">Process</span>
+    </div>
+
+    <div class="process-grid reveal">
+      <figure class="work-figure">
+        <img src="piece4_cover.jpg" alt="ケーススタディPDFの表紙" loading="lazy">
+      </figure>
+      <div>
+        <h3 class="work-title">ケーススタディ：shiroの作り方</h3>
+        <p class="work-desc" style="margin-top:14px;">
+          「shiro」の制作過程を10ページのPDFにまとめました。
+          背景 → 課題 → 解決プロセス → 成果 の流れです。
+          ボツにした画像と、その理由も載せています。
+          仕上げはHTML+CSSとPlaywrightの独自パイプラインで行いました。
+        </p>
+        <p class="process-note">※ 生成AIの使用は、すべての作品で明記しています。</p>
+        <a class="btn" href="piece4_case_study.pdf" target="_blank" rel="noopener">PDFを見る（10ページ・日本語）</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     自己紹介 / ABOUT + スキル
+     ▶ ASSET: portrait.jpg（顔写真・任意。無い場合はfigureごと削除）
+     ============================================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>自己紹介</h2><span class="en">About</span>
+    </div>
+
+    <div class="about-grid reveal">
+      <figure class="portrait">
+        <img src="portrait.jpg" alt="Eugene Slyzhukの写真" loading="lazy">
+      </figure>
+
+      <div>
+        <p class="about-name">ユージン・スリジュク<br>Eugene Slyzhuk</p>
+        <p>
+          ウクライナ出身、東京在住のビジュアルクリエイターです。
+          2024年から生成AIで画像と映像を作っています。
+          一人のキャラクター「白亜（ハクア）」を継続して育てながら、
+          ファッションとビューティーのビジュアル制作に取り組んできました。
+          日本語はまだ勉強中ですが（JLPT N3、N2を目指しています）、毎日使っています。
+        </p>
+
+        <div class="skills">
+          <!-- スキルレベル：5段階。盛らない。 -->
+          <div class="skill-row"><span>Higgsfield Soul ID（キャラクター学習）</span><span>●●●●<span class="off">○</span></span></div>
+          <div class="skill-row"><span>Nano Banana Pro（画像生成）</span><span>●●●●<span class="off">○</span></span></div>
+          <div class="skill-row"><span>Kling 3.0（動画生成）</span><span>●●●●<span class="off">○</span></span></div>
+          <div class="skill-row"><span>CapCut Pro（編集）</span><span>●●●●<span class="off">○</span></span></div>
+          <div class="skill-row"><span>GPT Image 2（モックアップ）</span><span>●●●<span class="off">○○</span></span></div>
+          <div class="skill-row"><span>HTML+CSS / Playwright</span><span>●●●<span class="off">○○</span></span></div>
+          <div class="skill-row"><span>日本語（JLPT N3）</span><span>●●●<span class="off">○○</span></span></div>
+          <div class="skill-row"><span>英語（ビジネス）</span><span>●●●●<span class="off">○</span></span></div>
+        </div>
+
+        <p class="about-en">
+          Ukrainian visual creator based in Tokyo. I build persistent AI characters
+          and produce fashion &amp; beauty visuals around them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ビジョンと仕事のスタイル / VISION & STYLE
+     ============================================================ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>ビジョンと仕事のスタイル</h2><span class="en">Vision &amp; Style</span>
+    </div>
+
+    <div class="vision-grid reveal">
+      <div class="vision-block">
+        <h3>将来のビジョン</h3>
+        <p>
+          日本のブランドとECの現場で、AIモデル制作のパイプラインを作る人になりたいです。
+          一つのキャラクターを長く育ててきた経験を、クライアントのブランドにも活かしたいと思っています。
+        </p>
+      </div>
+
+      <div class="vision-block">
+        <h3>仕事のスタイル</h3>
+        <ul class="style-list">
+          <li><b>透明性</b><span>使用したAIツールは、すべての作品で明記します。</span></li>
+          <li><b>一貫性</b><span>キャラクターの顔・体型・雰囲気を、全カットで守ります。</span></li>
+          <li><b>選ぶ勇気</b><span>ボツを恐れません。理由を持って選びます。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     連絡 / CONTACT
+     ▶ foriio と X のURLを実際のものに書き換える
+     ============================================================ -->
+<footer id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>連絡</h2><span class="en">Contact</span>
+    </div>
+    <p style="margin-bottom:18px;">お仕事のご相談は、メールでお気軽にどうぞ。</p>
+    <a class="contact-mail" href="mailto:slizhuk1301@gmail.com">slizhuk1301@gmail.com</a>
+    <div class="contact-links">
+      <a href="#" target="_blank" rel="noopener">foriio ↗</a>   <!-- ← foriioプロフィールURL -->
+      <a href="#" target="_blank" rel="noopener">X ↗</a>        <!-- ← X（Twitter）URL -->
+    </div>
+    <p class="copyright">© 2026 EUGENE SLYZHUK — TOKYO</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Vanilla JS：2つだけ。
+   1) スクロールリビール（一度だけ）
+   2) heroを過ぎたらナビ表示
+   ============================================================ */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) reveal
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('visible'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // 2) nav
+  var nav = document.getElementById('nav');
+  var hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      nav.classList.toggle('on', !entries[0].isIntersecting);
+    }, { threshold: 0.05 });
+    navIo.observe(hero);
+  } else {
+    nav.classList.add('on');
+  }
+})();
+</script>
+
+</body>
+</html>
